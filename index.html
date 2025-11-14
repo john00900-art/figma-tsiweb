@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Correr Para Vencer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* ---------------- GLOBAL ---------------- */
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #000;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        /* ---------------- HEADER ---------------- */
+        header {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            color: white;
+            font-weight: 600;
+        }
+
+        header nav a {
+            color: white;
+            margin: 0 20px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* ---------------- HERO ---------------- */
+        .hero {
+            width: 100%;
+            height: 100vh;
+            background: url(./assets/images/hero-1-1.jpg) center/cover no-repeat;
+            position: relative;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.45);
+        }
+
+        .hero-info {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            z-index: 2;
+            color: white;
+            font-size: 16px;
+            background: rgba(0,0,0,0.6);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .btn-hero {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            z-index: 2;
+            padding: 12px 30px;
+            background: #A8FFA8;
+            border: none;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* ---------------- FRASE CENTRAL ---------------- */
+        .frase-section {
+            background: url(./assets/images/section.png) center/cover no-repeat;
+            padding: 160px 40px;
+            text-align: center;
+            color: white;
+        }
+
+        .frase-section h1 {
+            font-size: 85px;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .frase-section p {
+            margin-top: 30px;
+            font-size: 15px;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-eventos {
+            margin-top: 25px;
+            background: #A8FFA8;
+            padding: 12px 26px;
+            border-radius: 20px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* ---------------- SECTION 5K / 10K ---------------- */
+        .sec-corridas {
+            display: flex;
+            width: 100%;
+            height: 100vh;
+        }
+
+        .left-corridas {
+            width: 50%;
+            background: url(./assets/images/section1.png) center/cover no-repeat;
+            position: relative;
+            color: white;
+        }
+
+        .left-corridas::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.45);
+        }
+
+        .left-corridas-content {
+            position: absolute;
+            top: 25%;
+            left: 10%;
+            z-index: 2;
+        }
+
+        .left-corridas h1 {
+            font-size: 80px;
+            line-height: 1;
+            font-weight: 800;
+        }
+
+        .btn-corridas {
+            margin-top: 40px;
+            background: #A8FFA8;
+            padding: 12px 30px;
+            border-radius: 20px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .right-corridas {
+            width: 50%;
+            background: #1a1a1a;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-left: 80px;
+        }
+
+        .right-corridas h1 {
+            font-size: 85px;
+            line-height: 1;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .right-corridas p {
+            font-size: 14px;
+            opacity: 0.7;
+            margin-bottom: 35px;
+        }
+
+        .btn-noticias {
+            background: #A8FFA8;
+            padding: 12px 30px;
+            border-radius: 20px;
+            border: none;
+            font-weight: 600;
+            width: fit-content;
+            cursor: pointer;
+        }
+
+        /* ---------------- SECTION MISSÃO ---------------- */
+        .sec-missao {
+            width: 100%;
+            background: #99FF99;
+            padding: 60px 40px;
+            position: relative;
+        }
+
+        .missao-texto {
+            font-size: 35px;
+            font-weight: 700;
+            color: #000;
+            max-width: 1200px;
+            line-height: 1.3;
+        }
+
+        .missao-btn {
+            margin-top: 40px;
+            background: #333;
+            color: #fff;
+            padding: 12px 26px;
+            border-radius: 20px;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .missao-btn:hover { background: #444; }
+
+        /* ---------------- FOOTER ---------------- */
+        footer {
+            width: 100%;
+            height: 420px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.45);
+        }
+
+        .footer-content {
+            position: absolute;
+            bottom: 70px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 40px;
+            color: white;
+        }
+
+        .footer-left p { font-size: 13px; }
+
+        .footer-redes { font-size: 14px; }
+
+        .icons img {
+            width: 22px;
+            margin: 0 6px;
+        }
+
+        .footer-title {
+            position: absolute;
+            bottom: 15px;
+            width: 100%;
+            text-align: center;
+            font-size: 60px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        /* ---------------- RESPONSIVIDADE ---------------- */
+        @media (max-width: 950px) {
+
+            .frase-section h1 { font-size: 55px; }
+
+            .sec-corridas {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .left-corridas,
+            .right-corridas {
+                width: 100%;
+                height: 90vh;
+            }
+
+            .right-corridas {
+                padding-left: 40px;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            header {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .hero-info {
+                left: 20px;
+                right: 20px;
+            }
+
+            .btn-hero {
+                right: 20px;
+            }
+
+            .frase-section h1 { font-size: 40px; }
+
+            .left-corridas h1,
+            .right-corridas h1 {
+                font-size: 50px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 20px;
+            }
+        }
+
+       
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">Correr Para Vencer</div>
+
+        <nav>
+            <a href="#sec-missao">Sobre Nós</a>
+            <a href="#sec-corridas  ">Eventos</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero"    id="hero">
+        <div class="hero-info">
+            <p><b>Local:</b> Parque Ibirapuera, São Paulo</p>
+            <p><b>Data:</b> 25 de Janeiro de 2026 </p>
+            <p><b>Partida:</b> Às 07:00</p>
+        </div>
+        <a href="https://www.ticketsports.com.br/e/trofeu-cidade-de-sao-paulo-2026-73193"
+        button class="btn-hero">GARANTA SUA VAGA</button> </a>
+    </section>
+
+    <!-- FRASE -->
+    <section class="frase-section">
+        <h1>Corra quando puder,<br>apenas nunca desista.</h1>
+
+        <p>
+            Nosso site conecta você com diversas corridas pelo Brasil, centralizando regulamentos,
+            categorias, percursos e inscrições.
+        </p>
+        <a href="https://abre.ai/n4Bh">
+        <button class="btn-eventos">EVENTOS ↗</button></a>
+    </section>
+
+    <!-- SECTION 5K e 10K -->
+    <section class="sec-corridas" id="sec-corridas">
+
+        <div class="left-corridas">
+            <div class="left-corridas-content">
+                <h1>Corridas<br>de<br>5K e 10K</h1>
+                <p>Para todos os públicos</p>
+                <a href="https://abre.ai/n4Bl">
+                <button class="btn-corridas">CORRIDAS</button></a>
+            </div>
+        </div>
+
+        <div class="right-corridas">
+            <h1>Não<br>perca<br>nenhum<br>passo</h1>
+            <p>Fique de olho nas próximas corridas</p>
+            <a href="https://abre.ai/n4Bi">
+            <button class="btn-noticias">NOTÍCIAS ↗</button> </a>
+        </div>
+
+    </section>
+
+    <!-- SECTION MISSÃO -->
+    <section class="sec-missao" id="sec-missao">
+        <h2 class="missao-texto">
+            Nossa missão é melhorar a qualidade de vida nos subúrbios,
+            reduzindo a dependência de carros, promovendo o transporte
+            ativo e incentivando a mobilidade, criando o hábito de correr.
+            <br><p>
+            Inscreva-se para ser ficar por dentro de novidades, dicas, próximas corridas. Para isso nos envie um email, e você já estará aproveitando nossos benefícios.
+            <br></p>
+        </h2>
+        <a href="mailto:correrparavencer@gmail.com">
+        <button class="missao-btn">INSCREVA-SE ↗</button></a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <img src="./assets/images/footer.png" alt="Imagem corrida no footer" class="footer-img">
+
+        <div class="footer-content">
+            <div class="footer-left">
+                <p><b>Email</b></p>
+                <p>correrparavencer@gmail.com</p>
+            </div>
+
+            <div class="footer-center">
+                <p class="footer-redes"><b>Nossas Redes</b></p>
+                <div class="icons">
+
+                    <a href="https://www.instagram.com" target="_blank">
+                        <img src="./assets/images/insta_icon.png" alt="Instagram">
+                    </a>
+                
+                    <a href="https://www.twitter.com" target="_blank">
+                        <img src="./assets/images/X_icon.png" alt="X">
+                    </a>
+                
+                    <a href="https://www.facebook.com" target="_blank">
+                        <img src="./assets/images/fb-icon.png" alt="Facebook">
+                    </a>
+                
+                </div>
+            </div>
+        </div>
+
+        <h1 class="footer-title">Correr Para Vencer</h1>
+    </footer>
+
+    <button id="btnTopo">↑</button>
+</body>
+
+</html>
